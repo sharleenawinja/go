@@ -9,6 +9,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5"
 	repo "github.com/sharleen/ecommerce/internal/adapters/postgresql/sqlc"
+	"github.com/sharleen/ecommerce/internal/orders"
 	"github.com/sharleen/ecommerce/internal/products"
 )
 
@@ -35,6 +36,10 @@ func (app *application) mount() http.Handler {
 	productsHandler := products.NewHandler(productsService)
 	r.Get("/products", productsHandler.ListProducts)
 	r.Get("/products/{id}", productsHandler.GetProduct)
+
+	orderService := orders.NewService(repo.New(app.db), app.db)
+	ordersHandler := orders.NewHandler(orderService)
+	r.Post("/orders", ordersHandler.PlaceOrder)
 
 	return r
 }
