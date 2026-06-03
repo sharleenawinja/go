@@ -17,5 +17,7 @@ func NewGRPCClient(addr string) *grpc.ClientConn {
 }
 
 func main() {
-
+    httpServer := NewHttpServer(":8080")
+    // log.Fatal(httpServer.Run())
+    httpServer.Run()
 }
